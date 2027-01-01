@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160818">
+    <title>Una sorpresa para Shami ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. PANTALLA DE CONTRASEÑA -->
+    <section id="login" class="pantalla">
+        <div class="login-box">
+            <div class="corazon">❤️</div>
+
+            <h1>Una sorpresa para ti</h1>
+            <p>Hay algo especial esperándote...</p>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Escribe la contraseña"
+                autocomplete="off"
+            >
+
+            <button id="entrar">Descubrir sorpresa</button>
+
+            <p id="error"></p>
+        </div>
+    </section>
+
+
+    <!-- 2. PANTALLA BLANCA -->
+    <section id="misterio" class="pantalla oculta">
+        <div class="toques-info">
+            <span id="contadorToques"></span>
+        </div>
+    </section>
+
+
+    <!-- 3. GRAN CELEBRACIÓN -->
+    <section id="celebracion" class="oculta">
+
+        <canvas id="fuegos"></canvas>
+
+        <!-- NOMBRE REBOTANDO -->
+        <div id="zonaNombre">
+            <h1 id="nombre">SHAMI</h1>
+        </div>
+
+        <!-- MENSAJE INTERACTIVO -->
+        <div id="zonaMensaje">
+
+            <div id="letrasMensaje"></div>
+
+            <p id="instruccion">
+                ❤️ Toca la pantalla para descubrir algo ❤️
+            </p>
+
+        </div>
+
+        <!-- DECORACIÓN -->
+        <div id="decoracion">
+            🌹 🌷 🌹 🌷 🌹
+        </div>
+
+        <div id="mensajeFinal">
+            <h2>¡Feliz Año Nuevo, NENA! ❤️</h2>
+
+            <p>
+                No es uno nuevo es uno mas de los muchos 
+                que estan por venir seguir compartiendo mi vida contigo.
+                Si la vida lo quiere te amare 90 años mas.
+                siempre seras la unica en mi vida.
+                Te quiero muchísimo, mi shami. ❤️
+            </p>
+
+            <h3>Por muchos momentos más juntos. ❤️</h3>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

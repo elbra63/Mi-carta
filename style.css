@@ -1,0 +1,354 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ELEMENTOS OCULTOS */
+
+.oculta {
+    display: none !important;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 1. CONTRASEÑA */
+
+#login {
+    background: linear-gradient(135deg, #ffe0ec, #fff5f8, #f8d8e8);
+}
+
+.login-box {
+    background: white;
+    width: 90%;
+    max-width: 380px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(190, 70, 120, 0.2);
+}
+
+.corazon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: latido 1.2s infinite;
+}
+
+.login-box h1 {
+    color: #d63384;
+    margin-bottom: 12px;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #f3b5ce;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+.login-box input:focus {
+    border-color: #d63384;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background: linear-gradient(45deg, #e84393, #ff6b81);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    transform: scale(1.04);
+}
+
+#error {
+    color: #e63946;
+    margin-top: 15px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* 2. PANTALLA BLANCA */
+
+#misterio {
+    background: #ffffff;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.toques-info {
+    color: #ffffff;
+    font-size: 1px;
+}
+
+/* 3. CELEBRACIÓN */
+
+#celebracion {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: radial-gradient(
+        circle at center,
+        #41152e,
+        #160818,
+        #08030d
+    );
+    overflow: hidden;
+    color: white;
+    z-index: 10;
+    touch-action: manipulation;
+}
+
+/* LIENZO DE PIROTECNIA */
+
+#fuegos {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* NOMBRE */
+
+#zonaNombre {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#nombre {
+    position: absolute;
+    display: inline-block;
+    white-space: nowrap;
+    font-size: clamp(55px, 13vw, 125px);
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #ff4d88,
+        #ffd700,
+        #ffffff,
+        #ff4d88
+    );
+
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 0 25px rgba(255, 100, 170, 0.4);
+
+    animation: brillo 3s linear infinite;
+}
+
+/* ZONA DEL MENSAJE */
+
+#zonaMensaje {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    cursor: pointer;
+    padding: 20px 10px;
+}
+
+#letrasMensaje {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    width: 100%;
+    min-height: 110px;
+}
+
+/* LETRAS DISPERSAS */
+
+.letra {
+    display: inline-block;
+    color: #ffe1ed;
+    font-size: clamp(19px, 4vw, 30px);
+    font-weight: bold;
+    white-space: pre;
+
+    transform: translate(
+        var(--x),
+        var(--y)
+    ) rotate(var(--rotacion));
+
+    animation: letrasLocas var(--duracion) ease-in-out infinite alternate;
+    animation-delay: var(--retraso);
+
+    transition:
+        transform 1.8s cubic-bezier(.2, .8, .2, 1),
+        color 1s;
+}
+
+@keyframes letrasLocas {
+    from {
+        transform: translate(
+            var(--x),
+            var(--y)
+        ) rotate(var(--rotacion));
+    }
+
+    to {
+        transform: translate(
+            var(--x2),
+            var(--y2)
+        ) rotate(var(--rotacion2));
+    }
+}
+
+/* LETRAS CUANDO SE JUNTAN */
+
+#zonaMensaje.armado .letra {
+    animation: ninguna;
+    transform: translate(0, 0) rotate(0deg);
+    color: #ffd700;
+    text-shadow: 0 0 15px #ff4d88;
+}
+
+/* INSTRUCCIÓN */
+
+#instruccion {
+    color: #ffd5e6;
+    font-size: 14px;
+    margin-top: 25px;
+    animation: latido 1.5s infinite;
+}
+
+/* DECORACIÓN */
+
+#decoracion {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    z-index: 4;
+    pointer-events: none;
+    animation: latido 2s infinite;
+}
+
+/* MENSAJE FINAL */
+
+#mensajeFinal {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    z-index: 4;
+    pointer-events: none;
+}
+
+#mensajeFinal h2 {
+    color: #ffd5e6;
+    font-size: clamp(17px, 3vw, 25px);
+    margin-bottom: 10px;
+}
+
+#mensajeFinal p {
+    color: #ffe6f0;
+    font-size: clamp(12px, 2vw, 16px);
+    line-height: 1.6;
+}
+
+#mensajeFinal h3 {
+    color: #ffd700;
+    font-size: clamp(14px, 2.5vw, 19px);
+    margin-top: 10px;
+}
+
+/* ANIMACIONES GENERALES */
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes brillo {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .login-box {
+        padding: 30px 20px;
+    }
+
+    #nombre {
+        letter-spacing: 2px;
+    }
+
+    #zonaMensaje {
+        width: 94%;
+    }
+
+    #mensajeFinal {
+        bottom: 55px;
+    }
+
+    #decoracion {
+        font-size: 24px;
+    }
+
+    #instruccion {
+        font-size: 12px;
+    }
+}
